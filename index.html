@@ -8,7 +8,7 @@
 :root{color-scheme:dark;--bg:#0b1220;--panel:#131e30;--muted:#9aabc2;--line:#26364d;--accent:#60a5fa;--white:#f4f7fb}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#0b1220,#101b2d 55%,#0c1524);color:var(--white);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
 header{padding:26px max(20px,calc((100% - 1120px)/2));border-bottom:1px solid var(--line);background:#0b1220dd;position:sticky;top:0;z-index:2;backdrop-filter:blur(12px)}
-.brand{display:flex;align-items:center;gap:12px}.mark{background:#2563eb;border-radius:13px;padding:9px 12px;font-weight:900;font-size:20px}.brand h1{font-size:21px;margin:0}.sub{color:var(--muted);font-size:12px}
+.brand{display:flex;align-items:center;gap:12px}.mark{background:#2563eb;border-radius:13px;padding:9px 12px;font-weight:900;font-size:20px}.brand h1{font-size:21px;margin:0}.sub{color:var(--muted);font-size:12px}.language{margin-left:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px;color:var(--white);font:inherit;max-width:190px}
 main{max-width:1120px;margin:auto;padding:26px 20px 60px}.hero{padding:24px;border:1px solid var(--line);border-radius:20px;background:radial-gradient(circle at 90% 0,#1d3b65 0,transparent 42%),var(--panel)}
 h2{margin:0 0 8px;font-size:25px}.hero p{color:var(--muted);margin:0 0 18px}.stats{display:flex;gap:10px;flex-wrap:wrap}.pill{border:1px solid #35506e;border-radius:999px;padding:5px 10px;color:#c8dcf5;font-size:12px}
 .tools{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.tools input,.tools select{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:12px;color:var(--white);font:inherit}.tools input{flex:1;min-width:190px}.tools select{min-width:155px}
@@ -21,7 +21,7 @@ footer{max-width:1120px;margin:auto;padding:0 20px 28px;color:var(--muted);font-
 </style>
 </head>
 <body>
-<header><div class="brand"><div class="mark">S</div><div><h1>Shivasha Live News</h1><div class="sub">WORLD NEWS • OFFICIAL CHANNEL DIRECTORY</div></div></div></header>
+<header><div class="brand"><div class="mark">S</div><div><h1>Shivasha Live News</h1><div class="sub">WORLD NEWS • OFFICIAL CHANNEL DIRECTORY</div></div><select class="language" id="language" aria-label="Choose language" title="Choose your language"><option value="">🌐 Select language</option></select></div></header>
 <main>
 <section class="hero"><h2>News from around the world</h2><p>Explore trusted international and regional newsrooms. Open official websites, live pages and verified channel destinations.</p><div class="stats"><span class="pill">🌍 Global directory</span><span class="pill">📺 Official live destinations</span><span class="pill">🔎 Search by channel or country</span><span class="pill">📱 Mobile friendly</span></div></section>
 <div class="section-head"><h3>Quick news searches</h3><small>Opens current results in a new tab</small></div>
@@ -39,6 +39,12 @@ footer{max-width:1120px;margin:auto;padding:0 20px 28px;color:var(--muted);font-
 </main>
 <footer>© Shivasha Live News · Independent directory, not affiliated with listed broadcasters. Channel names and trademarks belong to their owners. Suggest additions through the project repository.</footer>
 <script>
+const languages=[
+["en","English"],["hi","हिन्दी"],["ar","العربية"],["bn","বাংলা"],["ur","اردو"],["pa","ਪੰਜਾਬੀ"],["gu","ગુજરાતી"],["mr","मराठी"],["ta","தமிழ்"],["te","తెలుగు"],["kn","ಕನ್ನಡ"],["ml","മലയാളം"],["or","ଓଡ଼ିଆ"],["as","অসমীয়া"],["ne","नेपाली"],["si","සිංහල"],["ps","پښتو"],["fa","فارسی"],["zh-CN","中文（简体）"],["zh-TW","中文（繁體）"],["ja","日本語"],["ko","한국어"],["mn","Монгол"],["th","ไทย"],["vi","Tiếng Việt"],["id","Bahasa Indonesia"],["ms","Bahasa Melayu"],["tl","Filipino"],["my","မြန်မာ"],["km","ខ្មែរ"],["lo","ລາວ"],["fr","Français"],["de","Deutsch"],["es","Español"],["pt","Português"],["it","Italiano"],["nl","Nederlands"],["sv","Svenska"],["no","Norsk"],["da","Dansk"],["fi","Suomi"],["is","Íslenska"],["pl","Polski"],["cs","Čeština"],["sk","Slovenčina"],["hu","Magyar"],["ro","Română"],["bg","Български"],["el","Ελληνικά"],["ru","Русский"],["uk","Українська"],["be","Беларуская"],["sr","Српски"],["hr","Hrvatski"],["bs","Bosanski"],["sl","Slovenščina"],["mk","Македонски"],["sq","Shqip"],["tr","Türkçe"],["az","Azərbaycan dili"],["ka","ქართული"],["hy","Հայերեն"],["he","עברית"],["ku","Kurdî"],["sw","Kiswahili"],["am","አማርኛ"],["ha","Hausa"],["yo","Yorùbá"],["ig","Igbo"],["zu","isiZulu"],["xh","isiXhosa"],["af","Afrikaans"],["so","Soomaali"],["rw","Kinyarwanda"],["mg","Malagasy"],["sn","chiShona"],["ny","Chichewa"],["st","Sesotho"],["tn","Setswana"],["ar","العربية"],["fa","فارسی"],["ku","Kurdî"],["uz","Oʻzbekcha"],["kk","Қазақша"],["ky","Кыргызча"],["tg","Тоҷикӣ"],["tk","Türkmençe"],["sd","سنڌي"],["doi","डोगरी"],["kok","कोंकणी"],["mai","मैथिली"],["sa","संस्कृतम्"],["mni","মৈতৈলোন্"],["brx","बड़ो"],["sat","संताली"],["bho","भोजपुरी"],["awa","अवधी"],["raj","राजस्थानी"],["hne","छत्तीसगढ़ी"],["mag","मगही"],["ks","कॉशुर"],["lus","Mizo"],["gom","कोंकणी"]
+];
+const langSelect=document.getElementById("language");
+languages.forEach(([code,name])=>{if(![...langSelect.options].some(o=>o.value===code)){const o=document.createElement("option");o.value=code;o.textContent=name;langSelect.appendChild(o)}});
+langSelect.addEventListener("change",()=>{const code=langSelect.value;if(!code)return;const source=location.origin+location.pathname+location.search;location.href="https://translate.google.com/translate?sl=auto&tl="+encodeURIComponent(code)+"&u="+encodeURIComponent(source)});
 const data=[
 ["BBC News","United Kingdom","Europe","International news","https://www.bbc.com/news","https://www.youtube.com/@BBCNews/live"],
 ["Sky News","United Kingdom","Europe","Private broadcaster","https://news.sky.com/","https://www.youtube.com/@SkyNews/live"],
