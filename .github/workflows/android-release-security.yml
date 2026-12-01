@@ -1,0 +1,54 @@
+name: Android Release Security Review
+
+on:
+  push:
+    paths:
+      - "android/**"
+      - ".github/workflows/android-release-security.yml"
+      - "SECURITY.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  android-review:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
+
+      - name: Run Android lint
+        run: gradle --no-daemon lintRelease
+        working-directory: android
+
+      - name: Build unsigned release for review only
+        run: gradle --no-daemon assembleRelease
+        working-directory: android
+
+      - name: Record APK checksum
+        run: sha256sum android/app/build/outputs/apk/release/app-release-unsigned.apk
+
+      - name: Upload unsigned review APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: shivasha-live-news-unsigned-review-only
+          path: android/app/build/outputs/apk/release/app-release-unsigned.apk
+          if-no-files-found: error
+          retention-days: 14
